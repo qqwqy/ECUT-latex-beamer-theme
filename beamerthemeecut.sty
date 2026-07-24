@@ -1,0 +1,276 @@
+% East China University of Technology Beamer Theme
+% Standalone red-dominant theme for XeLaTeX.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeecut}[2026/07/24 v2.0 Standalone ECUT Beamer Theme]
+
+\mode<presentation>
+
+% Core runtime: Chinese typography, graphics, and drawing.
+\RequirePackage{ctex}
+\RequirePackage{fontspec}
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath,amssymb}
+
+\setsansfont{Arial}
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\renewcommand{\familydefault}{\sfdefault}
+\graphicspath{{resources/}}
+
+% ECUT color system.
+\definecolor{ecutred}{HTML}{9E1B22}
+\definecolor{ecutdeepred}{HTML}{72151A}
+\definecolor{ecutwarmred}{HTML}{C63A3F}
+\definecolor{ecutivory}{HTML}{FBF8F4}
+\definecolor{ecutmist}{HTML}{F1ECE8}
+\definecolor{ecutgray}{HTML}{6F6865}
+\definecolor{ecutcharcoal}{HTML}{292625}
+
+\setbeamercolor{normal text}{fg=ecutcharcoal,bg=white}
+\setbeamercolor{structure}{fg=ecutred}
+\setbeamercolor{alerted text}{fg=ecutdeepred}
+\setbeamercolor{frametitle}{fg=ecutcharcoal,bg=white}
+\setbeamercolor{framesubtitle}{fg=ecutgray,bg=white}
+\setbeamercolor{footline}{fg=ecutgray,bg=white}
+\setbeamercolor{section in head/foot}{fg=ecutred,bg=white}
+\setbeamercolor{section navigation}{fg=ecutgray,bg=white}
+\setbeamercolor{block title}{fg=white,bg=ecutred}
+\setbeamercolor{block body}{fg=ecutcharcoal,bg=ecutred!7}
+\setbeamercolor{block title example}{fg=white,bg=ecutgray}
+\setbeamercolor{block body example}{fg=ecutcharcoal,bg=ecutmist}
+\setbeamercolor{block title alerted}{fg=white,bg=ecutdeepred}
+\setbeamercolor{block body alerted}{fg=ecutcharcoal,bg=ecutwarmred!9}
+
+\setbeamerfont{title}{size=\fontsize{25}{31}\selectfont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small}
+\setbeamerfont{section title}{size=\fontsize{24}{29}\selectfont,series=\bfseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{section in head/foot}{size=\tiny}
+
+\setbeamersize{text margin left=.055\paperwidth,text margin right=.055\paperwidth}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{%
+  \raise.15ex\hbox{\color{ecutred}\rule{.55ex}{.55ex}}%
+}
+\setbeamertemplate{itemize subitem}{%
+  \raise.15ex\hbox{\color{ecutwarmred}\rule{.45ex}{.45ex}}%
+}
+\setbeamertemplate{enumerate items}[circle]
+\setbeamertemplate{sections/subsections in toc}[square]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{caption}[numbered]
+
+% Pre-rendered 16:9 content background.  The official shield is already
+% positioned and faded in this bitmap, so normal pages require no TikZ overlay.
+\setbeamertemplate{background}{}
+\setbeamertemplate{background canvas}{%
+  \includegraphics[
+    width=\paperwidth,
+    height=\paperheight
+  ]{ECUTcontent-bg.pdf}%
+}
+
+% Compact chapter navigator.
+\makeatletter
+\newcommand{\ecuttotalsections}{\the\beamer@sectionmax}
+\newcommand{\ecutsectionnavigation}{%
+  \begingroup
+  \def\slideentry##1##2##3##4##5##6{}%
+  \def\sectionentry##1##2##3##4##5{%
+    \ifnum##5=\c@part
+      \hfil
+      \hyperlink{Navigation##3}{%
+        \ifnum##1=\c@section
+          \raisebox{-.18ex}{%
+            \colorbox{ecutred}{%
+              \textcolor{white}{\bfseries\strut\hspace{.42em}##2\hspace{.42em}}%
+            }%
+          }%
+        \else
+          \textcolor{ecutgray!65}{##2}%
+        \fi
+      }%
+      \hfil
+    \fi
+  }%
+  \dohead
+  \endgroup
+}
+\makeatother
+
+\setbeamertemplate{headline}{%
+  \vbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.45ex,dp=.85ex]{section in head/foot}
+      \tiny
+      \hbox to \paperwidth{%
+        \hspace*{.035\paperwidth}%
+        \hbox to .93\paperwidth{\hfil\ecutsectionnavigation\hfil}%
+        \hfill
+      }%
+    \end{beamercolorbox}%
+    \nointerlineskip
+    \hbox{\color{ecutred!35}\rule{\paperwidth}{.55pt}}%
+  }%
+}
+
+% Minimal frame title.
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\textwidth,ht=.82cm,dp=.16cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+    \ifx\insertframesubtitle\@empty\else
+      \hfill
+      {\usebeamerfont{framesubtitle}%
+       \usebeamercolor[fg]{framesubtitle}\insertframesubtitle}%
+    \fi
+  \end{beamercolorbox}%
+  \color{ecutred}\rule{\textwidth}{.8pt}\par
+  \vspace{.15cm}
+}
+\makeatother
+
+% Compact footer with progress line.
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begin{beamercolorbox}[
+    wd=\paperwidth,
+    ht=.34cm,
+    dp=.16cm,
+    leftskip=.055\paperwidth,
+    rightskip=.055\paperwidth
+  ]{footline}
+    \usebeamerfont{footline}%
+    \textcolor{ecutred}{\bfseries 东华理工大学}\hspace{.8em}%
+    \textcolor{ecutgray}{\insertshorttitle}%
+    \hfill
+    \textcolor{ecutred}{\insertframenumber}%
+    \,\textcolor{ecutgray}{/\,\inserttotalframenumber}
+  \end{beamercolorbox}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \pgfmathsetmacro{\ecutprogress}{%
+      \insertframenumber/max(1,\inserttotalframenumber)%
+    }
+    \fill[ecutmist] (0,0) rectangle (\paperwidth,.7pt);
+    \fill[ecutred] (0,0) rectangle ({\ecutprogress*\paperwidth},.7pt);
+  \end{tikzpicture}%
+}
+
+% The title-page artwork is assembled in \ecuttitleframe using a physical
+% full-page coordinate system.  Keeping this template empty prevents Beamer's
+% text margins from shifting or clipping the cover composition.
+\defbeamertemplate*{title page}{ECUT title page}{}
+
+\defbeamertemplate*{section page}{ECUT section page}{}
+
+% Explicit full-bleed cover.  The normalized (0,0)--(1,1) coordinate system
+% belongs to the physical page, rather than to Beamer's inset text area.
+\newcommand{\ecuttitleframe}{%
+  \begingroup
+    \usebackgroundtemplate{%
+      \begin{tikzpicture}[x=\paperwidth,y=\paperheight]
+        \path[use as bounding box] (0,0) rectangle (1,1);
+        \node[anchor=south west,inner sep=0pt] at (0,0)
+          {\includegraphics[
+             width=\paperwidth,
+             height=\paperheight
+           ]{ECUTtitle-red.png}};
+        \fill[ecutdeepred,opacity=.20] (0,0) rectangle (.52,1);
+        \node[anchor=north west,inner sep=0pt] at (.065,.94)
+          {\includegraphics[width=.31\paperwidth]{ECUTlogo-white.png}};
+        \node[
+          anchor=west,
+          text width=.50\paperwidth,
+          align=left
+        ] at (.065,.54)
+          {\color{white}\usebeamerfont{title}\inserttitle};
+        \node[
+          anchor=west,
+          text width=.49\paperwidth,
+          align=left
+        ] at (.065,.38)
+          {\color{white!88}\usebeamerfont{subtitle}\insertsubtitle};
+        \node[
+          anchor=south west,
+          text width=.50\paperwidth,
+          align=left
+        ] at (.065,.075)
+          {\color{white}\small
+           \insertauthor\quad\textcolor{white!60}{|}\quad\insertinstitute\\[1.2ex]
+           \color{white!78}\footnotesize\insertdate};
+      \end{tikzpicture}%
+    }
+    \begin{frame}[plain]
+      \mbox{}
+    \end{frame}
+  \endgroup
+}
+
+\AtBeginSubsection[]{}
+\newcommand{\ecutsectionframe}{%
+  \begingroup
+    \usebackgroundtemplate{%
+      \begin{tikzpicture}[x=\paperwidth,y=\paperheight]
+        \path[use as bounding box] (0,0) rectangle (1,1);
+        \fill[white] (0,0) rectangle (1,1);
+        \node[anchor=south west,inner sep=0pt,opacity=.84] at (0,0)
+          {\includegraphics[
+             width=\paperwidth,
+             height=\paperheight
+           ]{ECUTbuilding-sketch.png}};
+        \fill[ecutdeepred] (0,0) rectangle (.35,1);
+        \fill[ecutwarmred] (.35,0) rectangle (.357,1);
+        \node[
+          anchor=west,
+          text=white,
+          font=\fontsize{42}{44}\selectfont\bfseries
+        ] at (.065,.57) {\insertsectionnumber};
+        \node[
+          anchor=west,
+          text=white,
+          text width=.24\paperwidth,
+          align=left
+        ] at (.065,.42)
+          {\usebeamerfont{section title}\insertsection};
+        \node[anchor=north east,inner sep=0pt] at (.96,.96)
+          {\includegraphics[width=.25\paperwidth]{ECUTlogo-red.png}};
+      \end{tikzpicture}%
+    }
+    \begin{frame}[plain,noframenumbering]
+      \mbox{}
+    \end{frame}
+  \endgroup
+}
+\AtBeginSection[]{\ecutsectionframe}
+
+% Reusable closing slide.
+\newcommand{\ecutthanks}[1][谢谢！]{%
+  \begingroup
+    \usebackgroundtemplate{%
+      \begin{tikzpicture}[x=\paperwidth,y=\paperheight]
+        \path[use as bounding box] (0,0) rectangle (1,1);
+        \fill[ecutdeepred] (0,0) rectangle (1,1);
+        \node[anchor=south west,inner sep=0pt,opacity=.16] at (0,0)
+          {\includegraphics[
+             width=\paperwidth,
+             height=\paperheight
+           ]{ECUTbuilding-sketch.png}};
+        \node[
+          text=white,
+          font=\fontsize{31}{36}\selectfont\bfseries
+        ] at (.5,.53) {#1};
+        \node[anchor=south,inner sep=0pt] at (.5,.075)
+          {\includegraphics[width=.30\paperwidth]{ECUTlogo-white.png}};
+      \end{tikzpicture}%
+    }
+    \begin{frame}[plain]
+      \mbox{}
+    \end{frame}
+  \endgroup
+}
+
+\mode<all>
+\endinput

@@ -1,0 +1,140 @@
+% !TeX encoding = UTF-8
+% !TeX TS-program = xelatex
+\documentclass[UTF8,aspectratio=169,11pt]{beamer}
+
+% 东华理工大学红色 Beamer 主题
+\usetheme{ecut}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title[ECUT Beamer Theme]{东华理工大学 Beamer 模板}
+\subtitle{红色主视觉 · 校园建筑元素 · 16:9 学术汇报}
+\author[汇报人]{汇报人：姓名}
+\institute{学院名称 · 专业/课题组}
+\date{\today}
+
+\begin{document}
+
+\ecuttitleframe
+
+\begin{frame}[plain]{目录}
+  \tableofcontents
+\end{frame}
+
+\section{设计语言}
+
+\begin{frame}{主题定位}{ECUT Visual Identity}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \begin{block}{红色主视觉}
+        以东华理工大学红为核心，使用深红建立秩序、暖红提供层次，
+        米白与浅灰负责留白和长时间阅读的舒适度。
+      \end{block}
+      \vspace{0.5em}
+      \begin{itemize}
+        \item 封面：校园楼群双色影像与精确排版的校名标识
+        \item 章节页：黑白建筑线稿与深红色块形成对比
+        \item 正文页：细红线标题栏、克制页脚与进度提示
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{resources/ECUTlogo-red.png}\\[1.2em]
+      \colorbox{ecutdeepred}{\rule{0pt}{1.3em}\hspace{2.5em}}
+      \colorbox{ecutred}{\rule{0pt}{1.3em}\hspace{2.5em}}
+      \colorbox{ecutwarmred}{\rule{0pt}{1.3em}\hspace{2.5em}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{信息层级}{清晰、克制、适合学术汇报}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{普通区块}
+        用于核心定义、阶段结论或需要被快速定位的信息。
+      \end{block}
+      \begin{exampleblock}{辅助区块}
+        低饱和灰色承担说明、示例与补充信息。
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{强调区块}
+        深红标题适合风险、限制条件与重点提醒。
+      \end{alertblock}
+      \begin{enumerate}
+        \item 一页只表达一个核心结论
+        \item 标题尽量控制在一行
+        \item 图表优先于大段文字
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{内容示例}
+
+\begin{frame}{图文排版}{校园素材示例}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \includegraphics[width=\linewidth]{resources/ECUTcampus-photo.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{ecutred}校园建筑母图}
+      \begin{itemize}
+        \item 保留主楼群的可识别比例与空间关系
+        \item 荷花前景强化校园场景但不干扰信息
+        \item 可用于学校介绍、招生宣讲与项目汇报
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{数据与公式}{正文可直接替换}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \begin{table}
+        \centering
+        \begin{tabular}{lrr}
+          \toprule
+          指标 & 当前值 & 目标值\\
+          \midrule
+          完成度 & 72\% & 90\%\\
+          覆盖率 & 81\% & 95\%\\
+          准确率 & 88\% & 92\%\\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \[
+        \hat{\theta}
+        = \arg\min_{\theta}
+        \sum_{i=1}^{n}\mathcal{L}(f_\theta(x_i),y_i)
+      \]
+      \small
+      公式、表格与正文沿用统一的红色结构层级，
+      避免装饰元素影响信息密度。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{使用建议}
+
+\begin{frame}{快速开始}
+  \begin{enumerate}
+    \item 修改导言区的标题、作者、学院与日期；
+    \item 按照“章节—页面”的结构替换示例内容；
+    \item 图片统一放入 \texttt{resources/} 或自建图片目录；
+    \item 使用 XeLaTeX 编译中文版本。
+  \end{enumerate}
+  \vfill
+  \begin{block}{建议}
+    保持红色为唯一强强调色；单页颜色不超过红、灰、黑三组，
+    即可延续模板的整体质感。
+  \end{block}
+\end{frame}
+
+\ecutthanks[谢谢！]
+
+\end{document}
