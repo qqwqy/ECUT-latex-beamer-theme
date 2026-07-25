@@ -1,10 +1,24 @@
 # ECUT LaTeX Beamer Theme
 
+[![Version](https://img.shields.io/badge/version-v2.1-9E1B22)](beamerthemeecut.sty)
+
 一套以东华理工大学（East China University of Technology，ECUT）视觉元素为基础制作的非官方 LaTeX Beamer 模板，适用于课程汇报、学术报告、组会分享、项目答辩和毕业答辩。
 
 模板采用 16:9 宽屏比例，以东华理工大学红色为主色调，包含校园建筑封面、黑白建筑章节页、正文淡化校徽背景、顶部章节导航栏和统一页脚。
 
 > 本项目为个人制作的非官方模板，不代表东华理工大学官方视觉规范。校名、校徽及相关视觉素材的使用请遵守学校有关规定。
+
+## 版本更新
+
+### v2.1（2026-07-24）
+
+- 优化封面排版：扩大标题与副标题可用宽度，并为标题、作者、单位和日期增加阴影层；
+- 优化章节过渡页：章节编号与标题改为上下排列，提升信息层级与长标题适配能力；
+- 新增目录项样式，使章节与子章节在目录页中更清晰；
+- 页脚学校名称改为读取 `\insertshortinstitute`，便于复用和自定义；
+- 调整章节标题字号，并补充二级列表项目符号样式；
+- 清理未使用的颜色定义与冗余代码；
+- 示例文稿改为通用公开内容，不包含真实个人信息、科研课题或实验数据。
 
 ## 模板预览
 
@@ -139,7 +153,7 @@ resources/
 \title[短标题]{东华理工大学 Beamer 模板}
 \subtitle{汇报副标题}
 \author[姓名]{汇报人：姓名}
-\institute{学院名称 · 专业或课题组}
+\institute[ECUT]{东华理工大学}
 \date{\today}
 ```
 
@@ -238,7 +252,6 @@ ht=2.45ex,dp=.85ex
 \definecolor{ecutred}{HTML}{9E1B22}
 \definecolor{ecutdeepred}{HTML}{72151A}
 \definecolor{ecutwarmred}{HTML}{C63A3F}
-\definecolor{ecutivory}{HTML}{FBF8F4}
 \definecolor{ecutmist}{HTML}{F1ECE8}
 \definecolor{ecutgray}{HTML}{6F6865}
 \definecolor{ecutcharcoal}{HTML}{292625}

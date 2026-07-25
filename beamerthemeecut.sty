@@ -1,7 +1,7 @@
 % East China University of Technology Beamer Theme
 % Standalone red-dominant theme for XeLaTeX.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeecut}[2026/07/24 v2.0 Standalone ECUT Beamer Theme]
+\ProvidesPackage{beamerthemeecut}[2026/07/24 v2.1 Optimized ECUT Beamer Theme]
 
 \mode<presentation>
 
@@ -18,15 +18,15 @@
 \renewcommand{\familydefault}{\sfdefault}
 \graphicspath{{resources/}}
 
-% ECUT color system.
+% ECUT color system (Cleaned unused colors)
 \definecolor{ecutred}{HTML}{9E1B22}
 \definecolor{ecutdeepred}{HTML}{72151A}
 \definecolor{ecutwarmred}{HTML}{C63A3F}
-\definecolor{ecutivory}{HTML}{FBF8F4}
 \definecolor{ecutmist}{HTML}{F1ECE8}
 \definecolor{ecutgray}{HTML}{6F6865}
 \definecolor{ecutcharcoal}{HTML}{292625}
 
+% Beamer Element Colors
 \setbeamercolor{normal text}{fg=ecutcharcoal,bg=white}
 \setbeamercolor{structure}{fg=ecutred}
 \setbeamercolor{alerted text}{fg=ecutdeepred}
@@ -42,40 +42,45 @@
 \setbeamercolor{block title alerted}{fg=white,bg=ecutdeepred}
 \setbeamercolor{block body alerted}{fg=ecutcharcoal,bg=ecutwarmred!9}
 
+% Fonts Setup
 \setbeamerfont{title}{size=\fontsize{25}{31}\selectfont,series=\bfseries}
 \setbeamerfont{subtitle}{size=\large}
 \setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamerfont{framesubtitle}{size=\small}
-\setbeamerfont{section title}{size=\fontsize{24}{29}\selectfont,series=\bfseries}
+\setbeamerfont{section title}{size=\fontsize{22}{26}\selectfont,series=\bfseries}
 \setbeamerfont{footline}{size=\scriptsize}
 \setbeamerfont{section in head/foot}{size=\tiny}
 
 \setbeamersize{text margin left=.055\paperwidth,text margin right=.055\paperwidth}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{itemize item}{%
-  \raise.15ex\hbox{\color{ecutred}\rule{.55ex}{.55ex}}%
-}
-\setbeamertemplate{itemize subitem}{%
-  \raise.15ex\hbox{\color{ecutwarmred}\rule{.45ex}{.45ex}}%
-}
+\setbeamertemplate{itemize item}{\raise.15ex\hbox{\color{ecutred}\rule{.55ex}{.55ex}}}
+\setbeamertemplate{itemize subitem}{\raise.15ex\hbox{\color{ecutwarmred}\rule{.45ex}{.45ex}}}
 \setbeamertemplate{enumerate items}[circle]
-\setbeamertemplate{sections/subsections in toc}[square]
+
+% Table of Contents (Aligned to Center-Left)
+\setbeamertemplate{section in toc}{%
+  \vspace{0.8ex}%
+  \hspace*{0.12\paperwidth}%
+  \color{ecutred}\rule[0.1ex]{1ex}{1ex}\hspace{0.8em}%
+  \color{ecutcharcoal}\inserttocsection\par
+}
+\setbeamertemplate{subsection in toc}{%
+  \hspace*{0.16\paperwidth}%
+  \color{ecutwarmred}\rule[0.1ex]{0.8ex}{0.8ex}\hspace{0.6em}%
+  \color{ecutcharcoal}\inserttocsubsection\par
+}
+
 \setbeamertemplate{blocks}[rounded][shadow=false]
 \setbeamertemplate{caption}[numbered]
 
-% Pre-rendered 16:9 content background.  The official shield is already
-% positioned and faded in this bitmap, so normal pages require no TikZ overlay.
+% Pre-rendered 16:9 content background canvas
 \setbeamertemplate{background}{}
 \setbeamertemplate{background canvas}{%
-  \includegraphics[
-    width=\paperwidth,
-    height=\paperheight
-  ]{ECUTcontent-bg.pdf}%
+  \includegraphics[width=\paperwidth,height=\paperheight]{ECUTcontent-bg.pdf}%
 }
 
-% Compact chapter navigator.
+% Compact chapter navigator in headline
 \makeatletter
-\newcommand{\ecuttotalsections}{\the\beamer@sectionmax}
 \newcommand{\ecutsectionnavigation}{%
   \begingroup
   \def\slideentry##1##2##3##4##5##6{}%
@@ -116,7 +121,7 @@
   }%
 }
 
-% Minimal frame title.
+% Minimal frame title
 \makeatletter
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
@@ -133,7 +138,7 @@
 }
 \makeatother
 
-% Compact footer with progress line.
+% Compact footer with progress line
 \setbeamertemplate{footline}{%
   \leavevmode
   \begin{beamercolorbox}[
@@ -144,7 +149,7 @@
     rightskip=.055\paperwidth
   ]{footline}
     \usebeamerfont{footline}%
-    \textcolor{ecutred}{\bfseries 东华理工大学}\hspace{.8em}%
+    \textcolor{ecutred}{\bfseries \insertshortinstitute}\hspace{.8em}%
     \textcolor{ecutgray}{\insertshorttitle}%
     \hfill
     \textcolor{ecutred}{\insertframenumber}%
@@ -159,48 +164,55 @@
   \end{tikzpicture}%
 }
 
-% The title-page artwork is assembled in \ecuttitleframe using a physical
-% full-page coordinate system.  Keeping this template empty prevents Beamer's
-% text margins from shifting or clipping the cover composition.
-\defbeamertemplate*{title page}{ECUT title page}{}
-
-\defbeamertemplate*{section page}{ECUT section page}{}
-
-% Explicit full-bleed cover.  The normalized (0,0)--(1,1) coordinate system
-% belongs to the physical page, rather than to Beamer's inset text area.
+% Full-bleed Title Slide with Text Shadow
 \newcommand{\ecuttitleframe}{%
   \begingroup
     \usebackgroundtemplate{%
       \begin{tikzpicture}[x=\paperwidth,y=\paperheight]
         \path[use as bounding box] (0,0) rectangle (1,1);
         \node[anchor=south west,inner sep=0pt] at (0,0)
-          {\includegraphics[
-             width=\paperwidth,
-             height=\paperheight
-           ]{ECUTtitle-red.png}};
-        \fill[ecutdeepred,opacity=.20] (0,0) rectangle (.52,1);
+          {\includegraphics[width=\paperwidth,height=\paperheight]{ECUTtitle-red.png}};
+        \fill[ecutdeepred,opacity=.45] (0,0) rectangle (.52,1);
         \node[anchor=north west,inner sep=0pt] at (.065,.94)
           {\includegraphics[width=.31\paperwidth]{ECUTlogo-white.png}};
-        \node[
-          anchor=west,
-          text width=.50\paperwidth,
-          align=left
-        ] at (.065,.54)
+
+        % =========================================================
+        % 1. Title Shadow & Foreground
+        % =========================================================
+        % Title Shadow (黑灰色阴影，稍向下/右偏移)
+        \node[anchor=west, text width=.8\paperwidth, align=left] at (.067,.537)
+          {\color{black!70}\usebeamerfont{title}\inserttitle};
+        % Title Foreground
+        \node[anchor=west, text width=.8\paperwidth, align=left] at (.065,.54)
           {\color{white}\usebeamerfont{title}\inserttitle};
-        \node[
-          anchor=west,
-          text width=.49\paperwidth,
-          align=left
-        ] at (.065,.38)
-          {\color{white!88}\usebeamerfont{subtitle}\insertsubtitle};
-        \node[
-          anchor=south west,
-          text width=.50\paperwidth,
-          align=left
-        ] at (.065,.075)
+
+        % =========================================================
+        % 2. Subtitle Shadow & Foreground
+        % =========================================================
+        % Subtitle Shadow
+        \node[anchor=west, text width=.8\paperwidth, align=left] at (.0665,.378)
+          {\color{black!70}\usebeamerfont{subtitle}\insertsubtitle};
+        % Subtitle Foreground
+        \node[anchor=west, text width=.8\paperwidth, align=left] at (.065,.38)
+          {\color{white!92}\usebeamerfont{subtitle}\insertsubtitle};
+
+        % =========================================================
+        % 3. Author, Institute & Date Shadow Layer (阴影层)
+        % =========================================================
+        \node[anchor=south west, text width=.50\paperwidth, align=left] at (.0665,.073)
+          {\color{black!70}\small
+           \insertauthor\\[0.3ex]
+           \insertinstitute\\[1.2ex]
+           \footnotesize\insertdate};
+
+        % =========================================================
+        % 4. Author, Institute & Date Foreground Layer (前景文本层，单位已另起一行)
+        % =========================================================
+        \node[anchor=south west, text width=.50\paperwidth, align=left] at (.065,.075)
           {\color{white}\small
-           \insertauthor\quad\textcolor{white!60}{|}\quad\insertinstitute\\[1.2ex]
-           \color{white!78}\footnotesize\insertdate};
+           \insertauthor\\[0.3ex]
+           \insertinstitute\\[1.2ex]
+           \color{white!85}\footnotesize\insertdate};
       \end{tikzpicture}%
     }
     \begin{frame}[plain]
@@ -209,6 +221,7 @@
   \endgroup
 }
 
+% Section Frame (Section number placed above section title)
 \AtBeginSubsection[]{}
 \newcommand{\ecutsectionframe}{%
   \begingroup
@@ -217,24 +230,15 @@
         \path[use as bounding box] (0,0) rectangle (1,1);
         \fill[white] (0,0) rectangle (1,1);
         \node[anchor=south west,inner sep=0pt,opacity=.84] at (0,0)
-          {\includegraphics[
-             width=\paperwidth,
-             height=\paperheight
-           ]{ECUTbuilding-sketch.png}};
+          {\includegraphics[width=\paperwidth,height=\paperheight]{ECUTbuilding-sketch.png}};
         \fill[ecutdeepred] (0,0) rectangle (.35,1);
         \fill[ecutwarmred] (.35,0) rectangle (.357,1);
-        \node[
-          anchor=west,
-          text=white,
-          font=\fontsize{42}{44}\selectfont\bfseries
-        ] at (.065,.57) {\insertsectionnumber};
-        \node[
-          anchor=west,
-          text=white,
-          text width=.24\paperwidth,
-          align=left
-        ] at (.065,.42)
-          {\usebeamerfont{section title}\insertsection};
+
+        \node[anchor=west, text=white, text width=.26\paperwidth, align=left] at (.055,.50) {%
+          {\fontsize{48}{50}\selectfont\bfseries \insertsectionnumber}\\[1.5ex]%
+          {\usebeamerfont{section title}\insertsection}%
+        };
+
         \node[anchor=north east,inner sep=0pt] at (.96,.96)
           {\includegraphics[width=.25\paperwidth]{ECUTlogo-red.png}};
       \end{tikzpicture}%
@@ -246,7 +250,7 @@
 }
 \AtBeginSection[]{\ecutsectionframe}
 
-% Reusable closing slide.
+% Reusable closing slide
 \newcommand{\ecutthanks}[1][谢谢！]{%
   \begingroup
     \usebackgroundtemplate{%
@@ -254,14 +258,8 @@
         \path[use as bounding box] (0,0) rectangle (1,1);
         \fill[ecutdeepred] (0,0) rectangle (1,1);
         \node[anchor=south west,inner sep=0pt,opacity=.16] at (0,0)
-          {\includegraphics[
-             width=\paperwidth,
-             height=\paperheight
-           ]{ECUTbuilding-sketch.png}};
-        \node[
-          text=white,
-          font=\fontsize{31}{36}\selectfont\bfseries
-        ] at (.5,.53) {#1};
+          {\includegraphics[width=\paperwidth,height=\paperheight]{ECUTbuilding-sketch.png}};
+        \node[text=white, font=\fontsize{31}{36}\selectfont\bfseries] at (.5,.53) {#1};
         \node[anchor=south,inner sep=0pt] at (.5,.075)
           {\includegraphics[width=.30\paperwidth]{ECUTlogo-white.png}};
       \end{tikzpicture}%

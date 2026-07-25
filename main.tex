@@ -12,7 +12,7 @@
 \title[ECUT Beamer Theme]{东华理工大学 Beamer 模板}
 \subtitle{红色主视觉 · 校园建筑元素 · 16:9 学术汇报}
 \author[汇报人]{汇报人：姓名}
-\institute{学院名称 · 专业/课题组}
+\institute[ECUT]{东华理工大学}
 \date{\today}
 
 \begin{document}
@@ -30,11 +30,11 @@
     \begin{column}{0.58\textwidth}
       \begin{block}{红色主视觉}
         以东华理工大学红为核心，使用深红建立秩序、暖红提供层次，
-        米白与浅灰负责留白和长时间阅读的舒适度。
+        浅灰负责留白和长时间阅读的舒适度。
       \end{block}
       \vspace{0.5em}
       \begin{itemize}
-        \item 封面：校园楼群双色影像与精确排版的校名标识
+        \item 封面：校园楼群双色影像与清晰的标题排版
         \item 章节页：黑白建筑线稿与深红色块形成对比
         \item 正文页：细红线标题栏、克制页脚与进度提示
       \end{itemize}
@@ -49,7 +49,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{信息层级}{清晰、克制、适合学术汇报}
+\begin{frame}{信息层级}{清晰、克制、适合公开汇报}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
       \begin{block}{普通区块}
@@ -61,7 +61,7 @@
     \end{column}
     \begin{column}{0.48\textwidth}
       \begin{alertblock}{强调区块}
-        深红标题适合风险、限制条件与重点提醒。
+        深红标题适合限制条件与重点提醒。
       \end{alertblock}
       \begin{enumerate}
         \item 一页只表达一个核心结论
@@ -73,6 +73,7 @@
 \end{frame}
 
 \section{内容示例}
+\subsection{图文与数据}
 
 \begin{frame}{图文排版}{校园素材示例}
   \begin{columns}[c,onlytextwidth]
@@ -80,17 +81,17 @@
       \includegraphics[width=\linewidth]{resources/ECUTcampus-photo.jpg}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \textbf{\color{ecutred}校园建筑母图}
+      \textbf{\color{ecutred}校园建筑素材}
       \begin{itemize}
         \item 保留主楼群的可识别比例与空间关系
         \item 荷花前景强化校园场景但不干扰信息
-        \item 可用于学校介绍、招生宣讲与项目汇报
+        \item 可用于学校介绍、招生宣讲与公开汇报
       \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{数据与公式}{正文可直接替换}
+\begin{frame}{数据与公式}{通用演示数据，可直接替换}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.52\textwidth}
       \begin{table}
@@ -113,8 +114,8 @@
         \sum_{i=1}^{n}\mathcal{L}(f_\theta(x_i),y_i)
       \]
       \small
-      公式、表格与正文沿用统一的红色结构层级，
-      避免装饰元素影响信息密度。
+      以上数值与公式仅用于演示排版，不对应任何真实项目、
+      实验结果或科研数据。
     \end{column}
   \end{columns}
 \end{frame}
@@ -123,15 +124,15 @@
 
 \begin{frame}{快速开始}
   \begin{enumerate}
-    \item 修改导言区的标题、作者、学院与日期；
+    \item 修改导言区的标题、作者、单位与日期；
     \item 按照“章节—页面”的结构替换示例内容；
     \item 图片统一放入 \texttt{resources/} 或自建图片目录；
-    \item 使用 XeLaTeX 编译中文版本。
+    \item 使用 XeLaTeX 连续编译两次。
   \end{enumerate}
   \vfill
-  \begin{block}{建议}
-    保持红色为唯一强强调色；单页颜色不超过红、灰、黑三组，
-    即可延续模板的整体质感。
+  \begin{block}{公开发布前检查}
+    删除真实姓名、联系方式、未公开课题、实验数据和内部项目图片，
+    再将演示文稿上传至公共仓库。
   \end{block}
 \end{frame}
 
